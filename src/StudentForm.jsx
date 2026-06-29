@@ -8,6 +8,8 @@ function StudentForm({ addStudent, updateStudent, students, onCancel }) {
   const [name, setName] = useState("");
   const [marks, setMarks] = useState("");
   const [attendance, setAttendance] = useState("");
+  const [dob, setDob] = useState("");
+  const [bloodGroup, setBloodGroup] = useState("");
   const [error, setError] = useState("");
 
   const editingStudent = students.find((student) => student.id === id);
@@ -18,20 +20,41 @@ function StudentForm({ addStudent, updateStudent, students, onCancel }) {
       setName(editingStudent.name);
       setMarks(editingStudent.marks);
       setAttendance(editingStudent.attendance);
+      setDob(editingStudent.dob ?? "");
+      setBloodGroup(editingStudent.bloodGroup ?? "");
     } else {
       setRollNo("");
       setName("");
       setMarks("");
       setAttendance("");
+      setDob("");
+      setBloodGroup("");
     }
     setError("");
   }, [editingStudent]);
 
+  const handleNameChange = (value) => {
+    const sanitizedValue = value.replace(/[^A-Za-z\s]/g, "");
+    setName(sanitizedValue);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!rollNo.trim() || !name.trim() || !marks || !attendance) {
+    if (!rollNo.trim() || !name.trim() || !marks || !attendance || !dob || !bloodGroup.trim()) {
       setError("All fields are required.");
+      return;
+    }
+
+    const nameRegex = /^[A-Za-z\s]+$/;
+    if (!nameRegex.test(name.trim())) {
+      setError("Name must contain only letters and spaces.");
+      return;
+    }
+
+    const bloodRegex = /^(A|B|AB|O)[+-]$/i;
+    if (!bloodRegex.test(bloodGroup.trim())) {
+      setError("Blood group must be A+, A-, B+, B-, AB+, AB-, O+, or O-.");
       return;
     }
 
@@ -53,6 +76,8 @@ function StudentForm({ addStudent, updateStudent, students, onCancel }) {
       name: name.trim(),
       marks: numericMarks,
       attendance: numericAttendance,
+      dob,
+      bloodGroup: bloodGroup.trim().toUpperCase(),
     };
 
     const success = editingStudent
@@ -71,9 +96,10 @@ function StudentForm({ addStudent, updateStudent, students, onCancel }) {
 
       {error && <p className="error-text">{error}</p>}
 
-      <form onSubmit={handleSubmit} className="student-form">
+      <form onSubmit={handleSubmit} className="student-form" autoComplete="off">
         <input
           type="text"
+          autoComplete="off"
           placeholder="Roll Number"
           value={rollNo}
           onChange={(e) => setRollNo(e.target.value)}
@@ -81,9 +107,12 @@ function StudentForm({ addStudent, updateStudent, students, onCancel }) {
 
         <input
           type="text"
+          autoComplete="off"
+          inputMode="text"
+          pattern="[A-Za-z\s]+"
           placeholder="Student Name"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => handleNameChange(e.target.value)}
         />
 
         <input
@@ -99,6 +128,25 @@ function StudentForm({ addStudent, updateStudent, students, onCancel }) {
           value={attendance}
           onChange={(e) => setAttendance(e.target.value)}
         />
+
+        <input
+          type="date"
+          placeholder="Date of Birth"
+          value={dob}
+          onChange={(e) => setDob(e.target.value)}
+        />
+
+        <select value={bloodGroup} onChange={(e) => setBloodGroup(e.target.value)}>
+          <option value="">Select blood group</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+        </select>
 
         <div className="form-actions">
           <button type="submit">{editingStudent ? "Save Changes" : "Add Student"}</button>

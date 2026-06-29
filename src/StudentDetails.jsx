@@ -78,6 +78,14 @@ function StudentDetails({ students }) {
           <span>Attendance</span>
           <strong>{student.attendance}%</strong>
         </div>
+        <div className="stats-card">
+          <span>Date of Birth</span>
+          <strong>{student.dob ?? "—"}</strong>
+        </div>
+        <div className="stats-card">
+          <span>Blood Group</span>
+          <strong>{student.bloodGroup ?? "—"}</strong>
+        </div>
       </div>
 
       <div className="detail-panel">
@@ -89,6 +97,14 @@ function StudentDetails({ students }) {
           <div>
             <span>Marks</span>
             <strong>{student.marks}%</strong>
+          </div>
+          <div>
+            <span>Date of Birth</span>
+            <strong>{student.dob ?? "—"}</strong>
+          </div>
+          <div>
+            <span>Blood Group</span>
+            <strong>{student.bloodGroup ?? "—"}</strong>
           </div>
           <div>
             <span>Created</span>

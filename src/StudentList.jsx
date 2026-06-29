@@ -71,10 +71,12 @@ function StudentList({ students, deleteStudent, clearAllStudents }) {
   const handleExport = () => {
     const rows = visibleStudents.length ? visibleStudents : rankedStudents;
     const csvRows = [
-      ["Roll No", "Name", "Marks", "Attendance", "Status", "Grade", "Rank"],
+      ["Roll No", "Name", "DOB", "Blood Group", "Marks", "Attendance", "Status", "Grade", "Rank"],
       ...rows.map((student) => [
         student.rollNo,
         student.name,
+        student.dob ?? "",
+        student.bloodGroup ?? "",
         student.marks,
         student.attendance,
         student.status,
@@ -187,6 +189,8 @@ function StudentList({ students, deleteStudent, clearAllStudents }) {
               <th>Rank</th>
               <th>Roll No</th>
               <th>Name</th>
+              <th>DOB</th>
+              <th>Blood Group</th>
               <th>Marks</th>
               <th>Attendance</th>
               <th>Status</th>
@@ -206,6 +210,8 @@ function StudentList({ students, deleteStudent, clearAllStudents }) {
                     {student.name}
                   </Link>
                 </td>
+                <td>{student.dob ?? "—"}</td>
+                <td>{student.bloodGroup ?? "—"}</td>
                 <td>{student.marks}%</td>
                 <td>{student.attendance}%</td>
                 <td>
